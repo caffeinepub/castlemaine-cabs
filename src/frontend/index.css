@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font faces ─────────────────────────────────────── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/assets/fonts/MonaSans-Variable.woff2") format("woff2-variations");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Brand: deep charcoal + vivid taxi yellow */
+    --background: 0.97 0.005 85;
+    --foreground: 0.13 0.01 260;
+    --card: 1 0 0;
+    --card-foreground: 0.13 0.01 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.13 0.01 260;
+
+    /* Yellow = taxi brand color */
+    --primary: 0.82 0.18 88;
+    --primary-foreground: 0.13 0.01 260;
+
+    --secondary: 0.17 0.01 260;
+    --secondary-foreground: 0.97 0.005 85;
+
+    --muted: 0.93 0.008 85;
+    --muted-foreground: 0.45 0.02 260;
+
+    --accent: 0.82 0.18 88;
+    --accent-foreground: 0.13 0.01 260;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.01 85;
+    --input: 0.88 0.01 85;
+    --ring: 0.82 0.18 88;
+
+    --chart-1: 0.82 0.18 88;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.82 0.18 88;
+    --sidebar-primary-foreground: 0.13 0.01 260;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.145 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+
+    /* Custom tokens */
+    --taxi-yellow: 0.82 0.18 88;
+    --taxi-yellow-dark: 0.72 0.16 88;
+    --taxi-black: 0.13 0.01 260;
+    --taxi-charcoal: 0.20 0.01 260;
+    --taxi-dark-bg: 0.17 0.01 260;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Mona Sans", system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─── Custom utility classes ─────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+  }
+
+  .font-body {
+    font-family: "Mona Sans", system-ui, sans-serif;
+  }
+
+  .text-taxi-yellow {
+    color: oklch(var(--taxi-yellow));
+  }
+
+  .bg-taxi-yellow {
+    background-color: oklch(var(--taxi-yellow));
+  }
+
+  .bg-taxi-black {
+    background-color: oklch(var(--taxi-black));
+  }
+
+  .bg-taxi-charcoal {
+    background-color: oklch(var(--taxi-charcoal));
+  }
+
+  .bg-taxi-dark {
+    background-color: oklch(var(--taxi-dark-bg));
+  }
+
+  .border-taxi-yellow {
+    border-color: oklch(var(--taxi-yellow));
+  }
+
+  .hover\:bg-taxi-yellow-dark:hover {
+    background-color: oklch(var(--taxi-yellow-dark));
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+}
